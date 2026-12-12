@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Patitas</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="paneles.css">
+
+</head>
+
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="pink.jpg" alt="Patitas">
+                Patitas ♡
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos.php">Productos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="registro.html">Crear cuenta</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="inicioS.html">Iniciar sesión</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- FORMULARIO DE INICIO DE SESIÓN -->
+    <main class="form-card">
+
+        <div class="card-icon">
+            🐾
+        </div>
+
+        <h1>¡Qué gusto verte!</h1>
+
+        <h2>Inicia sesión</h2>
+
+        <p class="form-note" id="mensajeAcceso" role="status" hidden>Usuario, contraseña o tipo de acceso incorrectos.</p>
+        <p style="font-weight:600;margin:16px 0 8px">Selecciona tu tipo de acceso:</p>
+        <div class="tipo-acceso" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+          <button type="button" class="btn-lightpink acceso-opcion activo" data-rol="cliente">🐾<br>Cliente</button>
+          <button type="button" class="btn-lightpink acceso-opcion" data-rol="empleado">🩷<br>Personal</button>
+          <button type="button" class="btn-lightpink acceso-opcion" data-rol="administrador">👑<br>Administrador</button>
+        </div>
+
+
+        <!-- FORMULARIO -->
+        <form action="validarLogin.php" method="POST">
+            <input type="hidden" name="rol_esperado" id="rol_esperado" value="cliente">
+
+            <label for="usuario">
+                Nombre de usuario
+            </label>
+
+            <input
+                id="usuario"
+                type="text"
+                name="usuario"
+                required
+            >
+
+
+            <label for="contrasena">
+                Contraseña
+            </label>
+
+            <input
+                id="contrasena"
+                type="password"
+                name="contrasena"
+                required
+            >
+
+
+            <button class="btn-pink" type="submit">
+                Entrar ♡
+            </button>
+
+        </form>
+
+
+        <!-- ENLACES -->
+        <p class="form-links">
+
+            ¿Todavía no tienes cuenta?
+
+            <a href="registro.html">
+                Regístrate aquí
+            </a>
+
+            <br>
+
+            <a href="index.html">
+                ← Volver al inicio
+            </a>
+
+        </p>
+
+    </main>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const botonesRol = document.querySelectorAll('.acceso-opcion');
+const campoRol = document.getElementById('rol_esperado');
+const parametros = new URLSearchParams(location.search);
+const tipoSolicitado = parametros.get('tipo');
+const rolInicial = tipoSolicitado === 'administrador' ? 'administrador' :
+                   tipoSolicitado === 'personal' ? 'empleado' : 'cliente';
+
+function seleccionarRol(rol) {
+    botonesRol.forEach(boton => {
+        const seleccionado = boton.dataset.rol === rol;
+        boton.classList.toggle('activo', seleccionado);
+        boton.setAttribute('aria-pressed', seleccionado ? 'true' : 'false');
+    });
+    campoRol.value = rol;
+}
+
+botonesRol.forEach(boton => {
+    boton.addEventListener('click', () => seleccionarRol(boton.dataset.rol));
+});
+seleccionarRol(rolInicial);
+
+if (parametros.get('error') === '1') {
+    document.getElementById('mensajeAcceso').hidden = false;
+}
+</script>
+<style>.acceso-opcion{border:1px solid #e8b5c7;border-radius:12px;padding:10px 4px}.acceso-opcion.activo{background:#d96f96;color:white}@media(max-width:380px){.tipo-acceso{grid-template-columns:1fr!important}}</style>
+</body>
+
+</html>

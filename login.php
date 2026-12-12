@@ -1,0 +1,1 @@
+<?php header('Location: inicioS.html'); exit; ?>
